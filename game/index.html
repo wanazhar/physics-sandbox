@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./workshop.css">
+  <title>Siltworks — Canyon proving ground</title>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>SILTWORKS</h1><p>CANYON PROVING GROUND</p></div></div>
+    <nav aria-label="Work sites">
+      <button data-site="crossing">Rim Crossing</button>
+      <button data-site="salvage">Tower Salvage</button>
+      <button data-site="yard">Open Yard</button>
+    </nav>
+    <button id="sound" aria-pressed="false">Sound off</button>
+  </header>
+  <main>
+    <section class="field" aria-label="Simulation">
+      <canvas id="field" width="1000" height="560" aria-label="Canyon workshop. Use the parts drawer and drag on the field."></canvas>
+      <div class="field-head"><span id="mode">● BUILD MODE</span><span id="clock">00.00 s</span></div>
+      <div class="telemetry"><span id="count"></span><span id="speed"></span></div>
+    </section>
+    <aside>
+      <section class="brief">
+        <div class="eyebrow" id="sector"></div>
+        <h2 id="mission"></h2>
+        <p id="objective"></p>
+        <div id="progress" role="status"></div>
+      </section>
+      <section class="drawer">
+        <h2>Parts drawer</h2>
+        <div id="tools"></div>
+        <p id="hint"></p>
+      </section>
+      <div class="actions">
+        <button id="run"><span>▶</span> Run test <kbd>Space</kbd></button>
+        <div class="secondary"><button id="retry" title="Restore the build from before the test">↶ Retry</button><button id="reset" title="Reset to the site blueprint">⟳ Reset site</button></div>
+      </div>
+    </aside>
+    <footer>
+      <span><kbd>A</kbd> <kbd>D</kbd> Drive</span>
+      <span><kbd>W</kbd> Fire boosters</span>
+      <span><kbd>F</kbd> Step</span>
+      <span><kbd>Z</kbd> Undo build</span>
+      <label><input type="checkbox" id="snap" checked> Grid snap</label>
+      <label><input type="checkbox" id="slow"> Slow motion</label>
+    </footer>
+  </main>
+  <script type="module" src="./workshop.js"></script>
+</body>
+</html>
